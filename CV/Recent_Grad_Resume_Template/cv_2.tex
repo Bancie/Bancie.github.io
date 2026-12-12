@@ -4,7 +4,24 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \documentclass[margin]{res}
-\newsectionwidth{1.45in}
+% Wider text block for an industry CV; section labels stay in the left margin.
+\resumewidth=7.40in
+\newsectionwidth{1.35in}
+\advance\hoffset-0.45in
+\topmargin=-0.38in
+\parskip=2.5pt plus 1pt minus 1pt
+\sectionskip=1.25ex plus 0.3ex minus 0.15ex
+\emergencystretch=2.5em
+\makeatletter
+\def\@listI{%
+  \leftmargin\leftmargini
+  \topsep 1pt
+  \parskip 0pt
+  \partopsep 0pt
+  \parsep 0pt
+  \itemsep 1.25pt plus 0.5pt
+}
+\makeatother
 
 \makeatletter
 \@fileswtrue
@@ -22,7 +39,7 @@
 \addbibresource{../public.bib}
 
 \textheight=700pt
-\footskip=30pt
+\footskip=26pt
 
 % Page numbers in footer (res.cls defaults to empty)
 \usepackage{fancyhdr}
@@ -34,7 +51,7 @@
 
 \makeatletter
 \renewcommand{\namefont}{\LARGE\bfseries}
-\newcommand{\lastupdate}{June 25, 2026}
+\newcommand{\lastupdate}{December 2026}
 \def\print@name{%
   \begingroup
   \leavevmode\hbox to \textwidth{%
@@ -59,8 +76,9 @@
   \section{CONTACT\\INFORMATION}
   \begin{tabular}[t]{@{}l@{\quad}l@{}}
     \textbf{Phone:} & \href{tel:+84832946009}{(+84) 832 946 009} \\
-%   \textbf{University Email:} & \href{mailto:}{} \\
     \textbf{Personal Email:} & \href{mailto:chibangn1@gmail.com}{chibangn1@gmail.com} \\
+    \textbf{Location:} & Ho Chi Minh City, Vietnam \\
+    \textbf{GitHub:} & \href{https://github.com/Bancie}{https://github.com/Bancie} \\
     \textbf{Homepage:} & \href{https://bancie.github.io/}{https://bancie.github.io/}
   \end{tabular}
 
@@ -72,12 +90,24 @@
     \body\\
   \end{format}
 
+  \section{EDUCATION}
+  \textbf{Saigon University}, Ho Chi Minh City, Vietnam \\
+  {\sl Bachelor's in Applied Mathematics and Computer Science}, 2022 -- 2026\\
+  Grade: Good
+
   \section{EXPERIENCE}
-  
-  % \employer{7/2024 -- Present}
-  % \location{}
-  % \dates{}
-  % \title{\href{https://www.vlu.edu.vn/institute/vien-khoa-hoc-tinh-toan-va-tri-tue-nhan-tao}{\textbf{Computational Science and Artificial Intelligence Research Institute (COSARI), VLU, Vietnam}}}
+
+  \employer{Perception Data QA/QC Intern}
+  \location{Hanoi, Vietnam}
+  \dates{10/2026 -- 12/2026}
+  \title{\textbf{Dataloop -- VinFast ADAS Project, Batch~4}}
+  \begin{position}
+    Reviewed and audited 2D/3D LiDAR perception cuboid annotations on CVAT for the Dataloop -- VinFast ADAS project.
+    \begin{itemize}
+      \item Enforced annotation guidelines and caught systematic labeling defects.
+      \item Improved perception dataset quality through data QA/QC on CVAT.
+    \end{itemize}
+  \end{position}
 
   \employer{Collaborative Researcher}
   \location{Van Lang University, Vietnam}
@@ -103,9 +133,7 @@
       \item Trained models on cloud GPUs using Modal, with experiment tracking on Weights \& Biases (W\&B).
       \item Evaluation: Excellent.
       \item Supervisor: M.Sc. Nguyễn Văn Gia Thịnh
-      \item \href{https://wandb.ai/chibangn1-https-bancie-github-io-tilearn-/denseuav-baseline/reports/DenseUAV-Non-GPS-Training-Performance--VmlldzoxNjE5NDMwOQ?accessToken=hl4axuavbu3up6rygu5oy7r3ru3jiwwlg285ax59kdhonfcqgx2n0nhmwex4rfob}{W\&B Report}: Training metrics and loss curves.
-      \item \href{https://huggingface.co/Bancie/UAV-Self-Positioning-23M-ZCN}{Hugging Face}: Published model checkpoint.
-      \item \href{https://github.com/Bancie/denseUAV_baseline}{GitHub}: Baseline model development code.
+      \item \href{https://wandb.ai/chibangn1-https-bancie-github-io-tilearn-/denseuav-baseline/reports/DenseUAV-Non-GPS-Training-Performance--VmlldzoxNjE5NDMwOQ?accessToken=hl4axuavbu3up6rygu5oy7r3ru3jiwwlg285ax59kdhonfcqgx2n0nhmwex4rfob}{W\&B Report} (training metrics and loss curves); \href{https://huggingface.co/Bancie/UAV-Self-Positioning-23M-ZCN}{Hugging Face} (published model checkpoint); \href{https://github.com/Bancie/denseUAV_baseline}{GitHub} (baseline code).
     \end{itemize}
   \end{position}
 
@@ -117,7 +145,6 @@
   \item Built an ML classification pipeline with customer-feature engineering and model evaluation using ROC-AUC.
   \item Ranked \textbf{5th} on the public leaderboard (Score (ROC-AUC): 0.93028).
   \item \href{https://www.kaggle.com/competitions/bank-churn-competition-by-m-linside-ai-specialization}{Link Kaggle Competition}
-  \item Kaggle Notebook: \textit{link forthcoming} % TODO: \href{https://www.kaggle.com/code/...}{Notebook}
 \end{itemize}
 
 \par
@@ -129,15 +156,20 @@
 \end{itemize}
 
   \section{PROJECTS}
-  
+
+  \par
+  \textbf{Team Lead, Team T024 --- AI20K Build Phase}
+  \begin{itemize}
+    \item Led team T024 developing the GDP (guideline-to-prompt) tool for SAM3/CVAT annotation workflows.
+  \end{itemize}
+
   \par
   \href{https://bancie.github.io/TiLearn/}{\textbf{TiLearn}} (7/2024 -- Present): An open-source data science platform for task priority and duration prediction.
   \begin{itemize}
     \item Used time-series, work, and personal data to train ML models that predict and rank task priority and estimated execution time.
     \item Built a Python library and open-source platform for integrating predictions into time-management workflows.
     \item Supervisors: Dr. Lê Minh Huy (VLU), Dr. Trần Thanh Hiệp (HCMUT)
-    \item \href{https://pypi.org/project/TiLearn/}{PyPI}
-    \item \href{https://github.com/Bancie/TiLearn}{GitHub}
+    \item \href{https://pypi.org/project/TiLearn/}{PyPI} \textperiodcentered\ \href{https://github.com/Bancie/TiLearn}{GitHub}
   \end{itemize}
 
   
@@ -147,27 +179,24 @@
     \item Built a habit-tracking system to collect structured personal data and run ML models for data mining.
     \item Exposed habit and personal data via MCP tools and integrated a LangChain-based conversational assistant for day-to-day planning and task management.
     \item Designed and built a relational MySQL database from scratch, then deployed and operated it in production.
-    \item Deployed as a multi-service stack (API, orchestrator, web) with Docker Hub images.
-    \item \href{https://github.com/Bancie/LearningDB}{GitHub}
+    \item Deployed as a multi-service stack (API, orchestrator, web) with Docker Hub images. \href{https://github.com/Bancie/LearningDB}{GitHub}.
   \end{itemize}
 
   \par
   \href{https://github.com/Bancie/scheloc}{\textbf{ScheLoc}} (11/2025 -- Present): Optimize transport time using geographic and time-series data.
   \begin{itemize}
     \item Combined geographic data with time-series data to optimize transport and delivery schedules.
-    \item Discrete Optimization Research Group, Can Tho University, Vietnam
-    \item \href{https://github.com/Bancie/scheloc}{GitHub}
+    \item Discrete Optimization Research Group, Can Tho University, Vietnam. \href{https://github.com/Bancie/scheloc}{GitHub}.
   \end{itemize}
 
 
-  \section{VOLUNTEERS}
+  \section{OPEN-SOURCE\\\& DATASETS}
   \par
   \href{https://github.com/blazickjp/arxiv-mcp-server}{\textbf{ArXiv MCP Server}} (4/2026 -- 7/2026): Open-source contribution to an MCP server that enables AI assistants to search and analyze arXiv papers through a simple Model Context Protocol interface.
   \begin{itemize}
     \item Fixed truncated arXiv PDF downloads by streaming \texttt{pdf\_url} with httpx (merged \href{https://github.com/blazickjp/arxiv-mcp-server/pull/99}{PR \#99}; related \href{https://github.com/blazickjp/arxiv-mcp-server/issues/98}{issue \#98}).
     \item Ranked top 2 human contributor (excluding bots) over Apr--Jul 2026.
-    \item \href{https://github.com/blazickjp/arxiv-mcp-server}{GitHub}
-    \item \href{https://mcpmarket.com/server/arxiv-1}{MCP Market}
+    \item \href{https://github.com/blazickjp/arxiv-mcp-server}{GitHub} \textperiodcentered\ \href{https://mcpmarket.com/server/arxiv-1}{MCP Market}
   \end{itemize}
 
   \par
@@ -175,24 +204,18 @@
   \begin{itemize}
     \item Developed a system for collecting and analyzing personal data.
     \item Reading performance dataset with demographic and contextual factors reached 40+ upvotes, 1,500 downloads, 5,500 views, and numerous analyses.
-    \item \href{https://www.kaggle.com/datasets/chibangng/reading-performance}{Kaggle}
-    \item \href{https://huggingface.co/datasets/Bancie/Reading-Dataset}{Hugging Face}
+    \item \href{https://www.kaggle.com/datasets/chibangng/reading-performance}{Kaggle} \textperiodcentered\ \href{https://huggingface.co/datasets/Bancie/Reading-Dataset}{Hugging Face}
   \end{itemize}
 
 \section{RESEARCH}
 \nocite{*}
 \printbibliography[heading=none]
 
-  \section{EDUCATION}
-  \textbf{Saigon University}, Ho Chi Minh City, Vietnam \\
-  {\sl Bachelor's in Applied Mathematics and Computer Science}, 2022 -- 2026\\
-  Grade: Good
-
   \section{ENGLISH}
   \textbf{VSTEP} - Overall: B2 (CEFR B2), 2026
 
-  \section{STRENGTHS}
-  \textbf{Soft skills}: Collaborative research, Open-source contribution, Fast adaptability, Self-driven learning.
+  \section{SKILLS}
+  \textbf{Data-centric AI / CV tooling}: CVAT, 2D/3D LiDAR annotation \& QC, SAM / prompt-based labeling.
   \\
   \textbf{AI/ML}: Full-stack ML/DL, Computer Vision (Detection, Segmentation, Classification, etc.).
   \\
@@ -201,30 +224,7 @@
   \textbf{Others}: Discrete Optimization, Scheduling \& Logistics, Operations Research, Applied Mathematics.
 
   \section{REFERENCES}
-  \textbf{Assoc. Prof. Dr. Tạ Quang Sơn}\\
-  Faculty of Mathematics and Applications\\
-  \href{mailto:taquangson@sgu.edu.vn}{taquangson@sgu.edu.vn}\\
-  Saigon University, Ho Chi Minh City, Vietnam
-
-  \par
-  \textbf{Dr. Lê Minh Huy}\\
-  Faculty of Basic Sciences\\
-  Computational Science and Artificial Intelligence Research Institute\\
-  \href{mailto:huy.lm@vlu.edu.vn}{huy.lm@vlu.edu.vn}\\
-  Van Lang University, Ho Chi Minh Citay, Vietnam
-
-  \par
-  \textbf{Dr. Trần Thanh Hiệp}\\
-  Faculty of Applied Sciences\\
-  \href{mailto:ttthiep.sdh241@hcmut.edu.vn}{ttthiep.sdh241@hcmut.edu.vn}\\
-  Ho Chi Minh City University of Technology, Vietnam
-  
-  \par
-  \textbf{M.Sc. Nguyễn Văn Gia Thịnh}\\
-  Institute of Mathematical and Computational Sciences\\
-  \href{mailto:nguyenvangiathinh@hcmut.edu.vn}{nguyenvangiathinh@hcmut.edu.vn}\\
-  Ho Chi Minh City University of Technology, Vietnam
-
+  Available upon request.
 
 \end{resume}
 \end{document}
