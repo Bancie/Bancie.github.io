@@ -14,6 +14,7 @@
 \usepackage[T5]{fontenc}
 \usepackage[english]{babel}
 \usepackage{helvet}
+\usepackage{microtype}
 \usepackage{hyperref}
 \usepackage{csquotes}
 \DeclareQuoteGlyph{T5}{34}
@@ -25,19 +26,21 @@
 \footskip=24pt
 % Tighter than res.cls (\parskip=\baselineskip, \sectionskip=3.5ex) so the
 % fresher CV stays on two pages without dropping entries.
-\setlength{\parskip}{2pt plus 1pt minus 1pt}
-\sectionskip=1.25ex plus 0.3ex minus 0.2ex
+\setlength{\parskip}{1pt plus 0.5pt minus 0.5pt}
+\sectionskip=1.0ex plus 0.2ex minus 0.15ex
 \makeatletter
 \def\@listI{\leftmargin\leftmargini
-  \topsep 2pt
+  \topsep 1pt
   \parskip 0pt
-  \partopsep 1pt plus 0.5pt
+  \partopsep 0pt
   \parsep 0pt
-  \itemsep 1.5pt plus 0.5pt}
+  \itemsep 0.6pt plus 0.3pt}
 \let\@listi\@listI
 \makeatother
-\setlength{\emergencystretch}{2.5em}
-\tolerance=1800
+\setlength{\emergencystretch}{2em}
+\tolerance=1400
+\hbadness=4000
+\renewcommand{\baselinestretch}{0.95}
 
 % Page numbers in footer (res.cls defaults to empty)
 \usepackage{fancyhdr}
@@ -91,17 +94,20 @@
 
   \section{EXPERIENCE}
 
-  % \employer{7/2024 -- Present}
-  % \location{}
-  % \dates{}
-  % \title{\href{https://www.vlu.edu.vn/institute/vien-khoa-hoc-tinh-toan-va-tri-tue-nhan-tao}{\textbf{Computational Science and Artificial Intelligence Research Institute (COSARI), VLU, Vietnam}}}
-
-  \employer{VinFast Internship}
+  \employer{Data QA/QC Intern}
   \location{Hanoi, Vietnam}
   \dates{10/2026 -- 12/2026}
-  \title{\textbf{Dataloop -- VinFast ADAS Project, Batch 4}}
+  \title{\textbf{VinFast (Dataloop -- VinFast ADAS Project, Batch 4)}}
   \begin{position}
-    Performed 2D/3D LiDAR perception data labeling and cuboid QC on CVAT for the Dataloop--VinFast ADAS project, maintaining dataset quality and guideline compliance.
+    % Position body starts in vertical mode; cancel the blank paragraph before the list.
+    \vspace{-0.55\baselineskip}
+    \begin{itemize}
+      \item Audited 2D/3D LiDAR cuboid annotations on CVAT across 11 defect codes, filtering automated QA false positives and logging 584+ defects.
+      \item Proposed 3D coordinate pinning for missing-object (\texttt{M}) defects to surface unlabeled objects missed by ID-only error matrices.
+      \item Designed and piloted \textbf{StreamQC}, a Track ID--level rolling QC workflow shifting from end-of-job checks to parallel multi-round review across 10 LiDAR jobs (1,117 Track IDs; 840 QC'd across 8 jobs).
+      \item Built a privacy-preserving Python, marimo, Polars, and scikit-learn pipeline via Google Sheets API for QC state normalization and stratified rework sampling (anonymized counts only).
+      \item Automated daily QC reporting with a Python (\texttt{openpyxl}) note-to-matrix parser and Google Apps Script auto-timing and deduplication triggers.
+    \end{itemize}
   \end{position}
 
   \employer{Data Science Intern}
@@ -116,19 +122,6 @@
       \item Evaluation: Excellent.
       \item Supervisor: M.Sc. Nguyễn Văn Gia Thịnh
       \item \href{https://wandb.ai/chibangn1-https-bancie-github-io-tilearn-/denseuav-baseline/reports/DenseUAV-Non-GPS-Training-Performance--VmlldzoxNjE5NDMwOQ?accessToken=hl4axuavbu3up6rygu5oy7r3ru3jiwwlg285ax59kdhonfcqgx2n0nhmwex4rfob}{W\&B Report} (training metrics and loss curves); \href{https://huggingface.co/Bancie/UAV-Self-Positioning-23M-ZCN}{Hugging Face} (model checkpoint); \href{https://github.com/Bancie/denseUAV_baseline}{GitHub} (baseline code).
-    \end{itemize}
-  \end{position}
-
-  \employer{Collaborative Researcher}
-  \location{Van Lang University, Vietnam}
-  \dates{7/2024 -- Present}
-  \title{\href{https://www.vlu.edu.vn/institute/vien-khoa-hoc-tinh-toan-va-tri-tue-nhan-tao}{\textbf{Computational Science and Artificial Intelligence Research Institute (COSARI)}}}
-  \begin{position}
-    Built data-driven Python tools that combine time-series data and machine learning to optimize scheduling and logistics decisions.
-    \begin{itemize}
-      \item Applied time-series analysis and ML models to single/multi-machine scheduling and optimal facility location problems.
-      \item Collaborative research with Ho Chi Minh City University of Technology (HCMUT).
-      \item Supervisors: Dr. Lê Minh Huy (VLU), Dr. Trần Thanh Hiệp (HCMUT)
     \end{itemize}
   \end{position}
 
@@ -161,7 +154,12 @@
   \section{PROJECTS}
 
   \par
-  \textbf{Team Lead, Team T024 --- AI20K Build Phase}: Led team T024 developing the GDP (guideline-to-prompt) tool for SAM3/CVAT annotation workflows.
+  \textbf{Team Lead, Team T024 --- VinUniversity AI20K Build Phase} (09/2026 -- 10/2026): Vingroup 20,000 Applied AI Talent Program (Cohort 4A).
+  \begin{itemize}
+    \item Led a 5-person team building \textbf{GDP}, a guideline-grounded prompt-optimization and evaluation harness for SAM 3 segmentation pre-labeling on \texttt{nuImages}.
+    \item Owned the Prompt Engine and Orchestrator: guideline RAG (\texttt{doc-rag}, Qwen3-Embedding), Qwen2.5-7B on vLLM/Modal, Pydantic v2/JSON Schema guardrails (CLIP token-budget checks), and a deterministic \texttt{-{}-offline} test loop.
+    \item Built leakage-safe log-grouped \texttt{opt/val/test} splits with \texttt{pycocotools} binary IoU evaluation; deployed SAM 3 inference and a FastAPI/Modal + \mbox{React/TypeScript} demo with rate limiting and daily GPU cost caps.
+  \end{itemize}
 
   \par
   \href{https://bancie.github.io/TiLearn/}{\textbf{TiLearn}} (7/2024 -- Present): An open-source data science platform for task priority and duration prediction.
@@ -213,15 +211,13 @@
 \printbibliography[heading=none]
 
   \section{SKILLS}
-  \textbf{Data-centric AI / CV tooling}: CVAT, 2D/3D LiDAR annotation \& QC,\\
-  SAM / prompt-based labeling.
+  \textbf{Data-centric AI \& QA/QC}: 2D/3D LiDAR Data QA/QC, CVAT, SAM 3, Prompt \& Evaluation Harnesses, Stratified Sampling.
   \\
-  \textbf{AI/ML}: Full-stack ML/DL, Computer Vision (Detection, Segmentation, Classification, etc.).
+  \textbf{AI/ML}: Machine Learning, Deep Learning, Computer Vision (Detection, Segmentation, Classification), Time-Series, RAG.
   \\
-  \textbf{Programming}: Python, PyTorch, Scikit-learn, Pandas, NumPy, FastAPI,\\
-  LangChain, Docker, MCP, GPU Computing (Modal AI), Weights \& Biases.
+  \textbf{Programming \& Tools}: Python, PyTorch, Scikit-learn, Polars, Pandas, NumPy, FastAPI, Pydantic, vLLM, marimo, Docker, MCP, Modal, Weights \& Biases, Google Apps Script.
   \\
-  \textbf{Others}: Discrete Optimization, Scheduling \& Logistics, Operations Research, Applied Mathematics.
+  \textbf{Foundations}: Discrete Optimization, Scheduling \& Logistics, Operations Research, Applied Mathematics.
 
   \section{REFERENCES}
   Available upon request.
