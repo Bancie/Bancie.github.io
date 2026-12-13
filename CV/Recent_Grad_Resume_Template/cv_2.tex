@@ -13,7 +13,9 @@
 \usepackage[utf8]{inputenc}
 \usepackage[T5]{fontenc}
 \usepackage[english]{babel}
+\hyphenation{un-labeled}
 \usepackage{helvet}
+\usepackage{microtype}
 \usepackage{hyperref}
 \usepackage{csquotes}
 \DeclareQuoteGlyph{T5}{34}
@@ -22,7 +24,24 @@
 \addbibresource{../public.bib}
 
 \textheight=700pt
-\footskip=30pt
+\footskip=24pt
+% Tighter than res.cls (\parskip=\baselineskip, \sectionskip=3.5ex) so the
+% fresher CV stays on two pages without dropping entries.
+\setlength{\parskip}{0.4pt plus 0.3pt minus 0.2pt}
+\sectionskip=0.72ex plus 0.12ex minus 0.1ex
+\makeatletter
+\def\@listI{\leftmargin\leftmargini
+  \topsep 0.4pt
+  \parskip 0pt
+  \partopsep 0pt
+  \parsep 0pt
+  \itemsep 0.2pt plus 0.1pt}
+\let\@listi\@listI
+\makeatother
+\setlength{\emergencystretch}{2.5em}
+\tolerance=1800
+\hbadness=4000
+\renewcommand{\baselinestretch}{0.85}
 
 % Page numbers in footer (res.cls defaults to empty)
 \usepackage{fancyhdr}
@@ -34,7 +53,7 @@
 
 \makeatletter
 \renewcommand{\namefont}{\LARGE\bfseries}
-\newcommand{\lastupdate}{June 25, 2026}
+\newcommand{\lastupdate}{December 2026}
 \def\print@name{%
   \begingroup
   \leavevmode\hbox to \textwidth{%
@@ -61,6 +80,8 @@
     \textbf{Phone:} & \href{tel:+84832946009}{(+84) 832 946 009} \\
 %   \textbf{University Email:} & \href{mailto:}{} \\
     \textbf{Personal Email:} & \href{mailto:chibangn1@gmail.com}{chibangn1@gmail.com} \\
+    \textbf{Location:} & Ho Chi Minh City, Vietnam \\
+    \textbf{GitHub:} & \href{https://github.com/Bancie}{https://github.com/Bancie} \\
     \textbf{Homepage:} & \href{https://bancie.github.io/}{https://bancie.github.io/}
   \end{tabular}
 
@@ -73,22 +94,20 @@
   \end{format}
 
   \section{EXPERIENCE}
-  
-  % \employer{7/2024 -- Present}
-  % \location{}
-  % \dates{}
-  % \title{\href{https://www.vlu.edu.vn/institute/vien-khoa-hoc-tinh-toan-va-tri-tue-nhan-tao}{\textbf{Computational Science and Artificial Intelligence Research Institute (COSARI), VLU, Vietnam}}}
 
-  \employer{Collaborative Researcher}
-  \location{Van Lang University, Vietnam}
-  \dates{7/2024 -- Present}
-  \title{\href{https://www.vlu.edu.vn/institute/vien-khoa-hoc-tinh-toan-va-tri-tue-nhan-tao}{\textbf{Computational Science and Artificial Intelligence Research Institute (COSARI)}}}
+  \employer{AI Data Quality \& Tooling Intern}
+  \location{Hanoi, Vietnam}
+  \dates{10/2026 -- 12/2026}
+  \title{\textbf{VinFast (Dataloop -- VinFast ADAS Project)}}
   \begin{position}
-    Built data-driven Python tools that combine time-series data and machine learning to optimize scheduling and logistics decisions.
+    % Position body starts in vertical mode; cancel the blank paragraph before the list.
+    \vspace{-0.55\baselineskip}
     \begin{itemize}
-      \item Applied time-series analysis and ML models to single/multi-machine scheduling and optimal facility location problems.
-      \item Collaborative research with Ho Chi Minh City University of Technology (HCMUT).
-      \item Supervisors: Dr. Lê Minh Huy (VLU), Dr. Trần Thanh Hiệp (HCMUT)
+      \item Audited 2D/3D LiDAR cuboid annotations on CVAT for autonomous driving and robotaxi perception across 11 defect codes, filtering automated QA false positives and logging 584+ defects.
+      \item Proposed 3D coordinate pinning for missing-object (\texttt{M}) defects to surface unlabeled objects missed by ID-only error matrices.
+      \item Designed and piloted a Track ID--level rolling QC workflow, shifting from end-of-job checks to parallel multi-round review across 10 LiDAR jobs (1,117 Track IDs; 840 QC'd across 8 jobs).
+      \item Built a privacy-preserving Python, marimo, Polars, and scikit-learn pipeline via Google Sheets API for QC state normalization and stratified rework sampling (anonymized counts only).
+      \item Automated daily QC reporting with a Python (\texttt{openpyxl}) note-to-matrix parser and Google Apps Script auto-timing and deduplication triggers.
     \end{itemize}
   \end{position}
 
@@ -97,27 +116,33 @@
   \dates{12/2025 -- 4/2026}
   \title{\href{http://imacs.hcmut.edu.vn}{\textbf{Institute of Mathematical and Computational Sciences (IMACS)}}}
   \begin{position}
-    Built a vision-based UAV self-positioning pipeline for GPS-denied environments using embedding-based retrieval to match drone images to satellite references.
+    Retrained and evaluated the public DenseUAV cross-view geo-localization baseline (drone-to-satellite image retrieval) for GPS-denied UAV positioning.
     \begin{itemize}
-      \item Developed and evaluated a DenseUAV baseline (ViT image embeddings) for embedding-based cross-view retrieval and localization on UAV and satellite imagery.
-      \item Trained models on cloud GPUs using Modal, with experiment tracking on Weights \& Biases (W\&B).
-      \item Evaluation: Excellent.
-      \item Supervisor: M.Sc. Nguyễn Văn Gia Thịnh
-      \item \href{https://wandb.ai/chibangn1-https-bancie-github-io-tilearn-/denseuav-baseline/reports/DenseUAV-Non-GPS-Training-Performance--VmlldzoxNjE5NDMwOQ?accessToken=hl4axuavbu3up6rygu5oy7r3ru3jiwwlg285ax59kdhonfcqgx2n0nhmwex4rfob}{W\&B Report}: Training metrics and loss curves.
-      \item \href{https://huggingface.co/Bancie/UAV-Self-Positioning-23M-ZCN}{Hugging Face}: Published model checkpoint.
-      \item \href{https://github.com/Bancie/denseUAV_baseline}{GitHub}: Baseline model development code.
+      \item Trained a ViT-S/16 (\texttt{timm}) baseline for 120 epochs on DenseUAV (2,256 location classes) with cross-entropy, weighted soft-triplet, and KL losses; reached SDM@1 of 0.865 on the test set.
+      \item Ported training and feature extraction to Modal cloud GPUs, adding Weights \& Biases logging, best-checkpoint saving, and a real-time query-to-gallery retrieval script.
+      \item Evaluation: Excellent. Supervisor: M.Sc. Nguyễn Văn Gia Thịnh.
+      \item \href{https://api.wandb.ai/links/chibangn1-https-bancie-github-io-tilearn-/vzm3yho2}{W\&B Report} (train/val loss); \href{https://huggingface.co/Bancie/UAV-Self-Positioning-23M-ZCN}{Hugging Face} (checkpoint); \href{https://github.com/Bancie/denseUAV_baseline}{GitHub} (baseline code).
     \end{itemize}
   \end{position}
 
+  \section{EDUCATION}
+  \textbf{Saigon University}, Ho Chi Minh City, Vietnam \\
+  {\sl Bachelor's in Applied Mathematics and Computer Science}, 2022 -- 2026\\
+  Grade: Good
+
+  \section{CERTIFICATIONS}
+  \par
+  \href{https://drive.google.com/file/d/1yR8U3P4ylEO4GNhzxIFD94A4XN5XMShQ/view?usp=sharing}{\textbf{Vingroup 20,000 Applied AI Talent Program (AI In Action)}}, VinUniversity (12/2026): Completed 3 phases (Foundations, Simulation, Enterprise Practice); Level 2 to Level 3 (VinUni AI Competency Framework).
+  \par
+  \textbf{VSTEP English Proficiency} (2026): Overall B2 (CEFR B2).
+
 \section{COMPETITIONS}
 \par
-\href{https://www.kaggle.com/competitions/bank-churn-competition-by-m-linside-ai-specialization}{\textbf{Bank Churn Challenge by MLinside AI Specialization}} (6/2026): Kaggle competition on bank customer churn prediction.
+\href{https://www.kaggle.com/competitions/bank-churn-competition-by-m-linside-ai-specialization}{\textbf{Bank Churn Challenge by MLinside AI Specialization}} (7/2026): Kaggle competition predicting bank customer churn (ROC-AUC).
 \begin{itemize}
-  \item Predicted the probability that a bank customer will close their account (binary classification; target: \texttt{Exited}).
-  \item Built an ML classification pipeline with customer-feature engineering and model evaluation using ROC-AUC.
-  \item Ranked \textbf{5th} on the public leaderboard (Score (ROC-AUC): 0.93028).
-  \item \href{https://www.kaggle.com/competitions/bank-churn-competition-by-m-linside-ai-specialization}{Link Kaggle Competition}
-  \item Kaggle Notebook: \textit{link forthcoming} % TODO: \href{https://www.kaggle.com/code/...}{Notebook}
+  \item {\raggedright Built a \texttt{scikit-learn} pipeline with 8 interaction features (e.g., \texttt{Geography}$\times$\texttt{Gender}, \texttt{Balance}$\times$\texttt{NumOfProducts}), one-hot and surname frequency encoding, and standard/robust scaling.\par}
+  \item Tuned SGD, logistic regression, decision trees, soft-voting, Random Forest, Extra-Trees, AdaBoost, and XGBoost via grid/randomized CV, running tree-ensemble searches on Modal (CPU and GPU).
+  \item Achieved ROC-AUC \textbf{0.93028} on the public leaderboard across 11 submissions after switching from class-label to probability predictions.
 \end{itemize}
 
 \par
@@ -129,102 +154,75 @@
 \end{itemize}
 
   \section{PROJECTS}
-  
+
   \par
-  \href{https://bancie.github.io/TiLearn/}{\textbf{TiLearn}} (7/2024 -- Present): An open-source data science platform for task priority and duration prediction.
+  \textbf{Team Lead, Team T024 --- VinUniversity AI20K Build Phase} (09/2026 -- 10/2026): Vingroup 20,000 Applied AI Talent Program (Cohort 4A).
   \begin{itemize}
-    \item Used time-series, work, and personal data to train ML models that predict and rank task priority and estimated execution time.
-    \item Built a Python library and open-source platform for integrating predictions into time-management workflows.
-    \item Supervisors: Dr. Lê Minh Huy (VLU), Dr. Trần Thanh Hiệp (HCMUT)
-    \item \href{https://pypi.org/project/TiLearn/}{PyPI}
-    \item \href{https://github.com/Bancie/TiLearn}{GitHub}
+    \item Led the team building \textbf{GDP}, a guideline-grounded prompt-optimization and evaluation harness for SAM 3 segmentation pre-labeling on \texttt{nuImages}.
+    \item Owned the Prompt Engine and Orchestrator: guideline RAG (\texttt{doc-rag}, Qwen3-Embedding), Qwen2.5-7B on vLLM/Modal, Pydantic v2/JSON Schema guardrails (CLIP token-budget checks), and a deterministic \texttt{-{}-offline} test loop.
+    \item Built leakage-safe log-grouped \texttt{opt/val/test} splits with \texttt{pycocotools} binary IoU evaluation; deployed SAM 3 inference and a FastAPI/Modal + \mbox{React/TypeScript} demo with rate limiting and daily GPU cost caps.
   \end{itemize}
 
-  
   \par
-  \href{https://github.com/Bancie/LearningDB}{\textbf{LearningDB}} (6/2024 -- Present): A personal data platform for habit tracking, ML pipelines, and natural-language daily planning.
+  \href{https://bancie.github.io/TiLearn/}{\textbf{TiLearn}} (6/2024 -- Present): Open-source Python library for single-machine job scheduling.
   \begin{itemize}
-    \item Built a habit-tracking system to collect structured personal data and run ML models for data mining.
-    \item Exposed habit and personal data via MCP tools and integrated a LangChain-based conversational assistant for day-to-day planning and task management.
-    \item Designed and built a relational MySQL database from scratch, then deployed and operated it in production.
-    \item Deployed as a multi-service stack (API, orchestrator, web) with Docker Hub images.
+    \item Implemented weighted-shortest-processing-time (WSPT) and earliest-due-date (EDD) sequencing, p-factor computation with precedence constraints, and completion-time and lateness metrics.
+    \item Built a CSV job-list pipeline that reads, sequences, and backs up job files; published v1.0.0 to PyPI (MIT) with a Docusaurus documentation site.
+    \item Supervisors: Dr. Lê Minh Huy (VLU), Dr. Trần Thanh Hiệp (HCMUT)
+    \item \href{https://pypi.org/project/TiLearn/}{PyPI} \textperiodcentered{} \href{https://github.com/Bancie/TiLearn}{GitHub}
+  \end{itemize}
+
+  \par
+  \href{https://github.com/Bancie/LearningDB}{\textbf{LearningDB}} (6/2024 -- Present): A personal activity-tracking app with a tool-calling LLM assistant that reads and updates records via FastAPI.
+  \begin{itemize}
+    \item Built a LangChain tool-calling orchestrator (FastAPI, Pydantic schemas) with 9 read and 5 write tools, Bayes analysis queries, and a 12-round tool-call cap per request.
+    \item Enforced write guardrails: tool and table allowlists, write mode off by default, no delete tools, and two-step preview-and-confirm mutations using expiring HMAC-SHA256 tokens.
+    \item Integrated OpenAI, Anthropic, and Ollama providers with a one-time Ollama fallback, persisting chat history, preferences, and masked audit logs in MySQL.
+    \item Designed the MySQL schema and packaged the 5-service stack (MySQL, FastAPI API, orchestrator, chat UI, CRUD/import UI) into Docker Hub images via Docker Compose.
     \item \href{https://github.com/Bancie/LearningDB}{GitHub}
   \end{itemize}
 
   \par
-  \href{https://github.com/Bancie/scheloc}{\textbf{ScheLoc}} (11/2025 -- Present): Optimize transport time using geographic and time-series data.
+  \href{https://github.com/Bancie/scheloc}{\textbf{ScheLoc}} (11/2025 -- 12/2025): Research notebooks on scheduling and facility location.
   \begin{itemize}
-    \item Combined geographic data with time-series data to optimize transport and delivery schedules.
+    \item Formulated p-median and plant-location integer programs in Google OR-Tools, with Python Dijkstra shortest-path and graph-visualization helpers for single-center problems.
+    \item Prototyped road-network routing with OSMnx and GeoPandas on a Ho Chi Minh City district; wrote LaTeX study notes on location theory and scheduling.
     \item Discrete Optimization Research Group, Can Tho University, Vietnam
     \item \href{https://github.com/Bancie/scheloc}{GitHub}
   \end{itemize}
 
 
-  \section{VOLUNTEERS}
+  \section{OPEN-SOURCE\\\& DATASETS}
   \par
-  \href{https://github.com/blazickjp/arxiv-mcp-server}{\textbf{ArXiv MCP Server}} (4/2026 -- 7/2026): Open-source contribution to an MCP server that enables AI assistants to search and analyze arXiv papers through a simple Model Context Protocol interface.
+  \href{https://github.com/blazickjp/arxiv-mcp-server}{\textbf{ArXiv MCP Server}} (4/2026 -- 5/2026): Open-source contribution to \texttt{blazickjp/arxiv-mcp-server} (3.3k GitHub stars), an MCP server for searching and reading arXiv papers.
   \begin{itemize}
-    \item Fixed truncated arXiv PDF downloads by streaming \texttt{pdf\_url} with httpx (merged \href{https://github.com/blazickjp/arxiv-mcp-server/pull/99}{PR \#99}; related \href{https://github.com/blazickjp/arxiv-mcp-server/issues/98}{issue \#98}).
-    \item Ranked top 2 human contributor (excluding bots) over Apr--Jul 2026.
+    \item Fixed truncated PDF downloads on larger papers by streaming \texttt{pdf\_url} with \texttt{httpx} in 256 KiB chunks with status checks, longer read timeouts, and unit tests (merged \href{https://github.com/blazickjp/arxiv-mcp-server/pull/99}{PR \#99}; \href{https://github.com/blazickjp/arxiv-mcp-server/issues/98}{issue \#98}).
     \item \href{https://github.com/blazickjp/arxiv-mcp-server}{GitHub}
-    \item \href{https://mcpmarket.com/server/arxiv-1}{MCP Market}
   \end{itemize}
 
   \par
-  \textbf{Reading Performance} (7/2025): A personal system to collect essential life data.
+  \textbf{Reading Performance Dataset} (12/2025): Public personal reading-session dataset with demographic and contextual factors.
   \begin{itemize}
-    \item Developed a system for collecting and analyzing personal data.
-    \item Reading performance dataset with demographic and contextual factors reached 40+ upvotes, 1,500 downloads, 5,500 views, and numerous analyses.
-    \item \href{https://www.kaggle.com/datasets/chibangng/reading-performance}{Kaggle}
-    \item \href{https://huggingface.co/datasets/Bancie/Reading-Dataset}{Hugging Face}
+    \item Published a 118-row, 21-feature tabular dataset (focus, fatigue, mood, device, location, comprehension) with a documented schema on Kaggle and Hugging Face (MIT, parquet, DOI 10.57967/hf/7416).
+    \item Reached 44 upvotes, 1,720+ downloads, 6,350+ views, and 7 public notebooks on Kaggle (Usability 10.00).
+    \item \href{https://www.kaggle.com/datasets/chibangng/reading-performance}{Kaggle} \textperiodcentered{} \href{https://huggingface.co/datasets/Bancie/Reading-Dataset}{Hugging Face}
   \end{itemize}
 
 \section{RESEARCH}
 \nocite{*}
 \printbibliography[heading=none]
 
-  \section{EDUCATION}
-  \textbf{Saigon University}, Ho Chi Minh City, Vietnam \\
-  {\sl Bachelor's in Applied Mathematics and Computer Science}, 2022 -- 2026\\
-  Grade: Good
-
-  \section{ENGLISH}
-  \textbf{VSTEP} - Overall: B2 (CEFR B2), 2026
-
-  \section{STRENGTHS}
-  \textbf{Soft skills}: Collaborative research, Open-source contribution, Fast adaptability, Self-driven learning.
+  \section{SKILLS}
+  \textbf{Data-centric AI \& QA/QC}: 2D/3D LiDAR Data QA/QC, CVAT, SAM 3, Prompt \& Evaluation Harnesses, Stratified Sampling.
   \\
-  \textbf{AI/ML}: Full-stack ML/DL, Computer Vision (Detection, Segmentation, Classification, etc.).
+  \textbf{AI/ML}: Machine Learning, Deep Learning, Computer Vision (Detection, Segmentation, Classification, Image Retrieval), RAG.
   \\
-  \textbf{Programming}: Python, PyTorch, Scikit-learn, Pandas, NumPy, FastAPI, LangChain, Docker, MCP, GPU Computing (Modal AI), Weights \& Biases.
+  \textbf{Programming \& Tools}: Python, PyTorch, Scikit-learn, Polars, Pandas, NumPy, FastAPI, Pydantic, vLLM, marimo, Docker, MCP, Modal, Weights \& Biases, Google Apps Script, Google OR-Tools, Hugging Face.
   \\
-  \textbf{Others}: Discrete Optimization, Scheduling \& Logistics, Operations Research, Applied Mathematics.
+  \textbf{Foundations}: Discrete Optimization, Scheduling \& Location Optimization, Operations Research, Applied Mathematics.
 
   \section{REFERENCES}
-  \textbf{Assoc. Prof. Dr. Tạ Quang Sơn}\\
-  Faculty of Mathematics and Applications\\
-  \href{mailto:taquangson@sgu.edu.vn}{taquangson@sgu.edu.vn}\\
-  Saigon University, Ho Chi Minh City, Vietnam
-
-  \par
-  \textbf{Dr. Lê Minh Huy}\\
-  Faculty of Basic Sciences\\
-  Computational Science and Artificial Intelligence Research Institute\\
-  \href{mailto:huy.lm@vlu.edu.vn}{huy.lm@vlu.edu.vn}\\
-  Van Lang University, Ho Chi Minh Citay, Vietnam
-
-  \par
-  \textbf{Dr. Trần Thanh Hiệp}\\
-  Faculty of Applied Sciences\\
-  \href{mailto:ttthiep.sdh241@hcmut.edu.vn}{ttthiep.sdh241@hcmut.edu.vn}\\
-  Ho Chi Minh City University of Technology, Vietnam
-  
-  \par
-  \textbf{M.Sc. Nguyễn Văn Gia Thịnh}\\
-  Institute of Mathematical and Computational Sciences\\
-  \href{mailto:nguyenvangiathinh@hcmut.edu.vn}{nguyenvangiathinh@hcmut.edu.vn}\\
-  Ho Chi Minh City University of Technology, Vietnam
-
+  Available upon request.
 
 \end{resume}
 \end{document}
