@@ -11,6 +11,8 @@ permalink: /experience/
 
 <h3>Data QA/QC Intern — VinFast (Dataloop – VinFast ADAS Project)</h3>
 
+<img class="entry-media" src="{{ '/assets/images/vinfast_logo.png' | relative_url }}" alt="VinFast" />
+
 _10/2026 – 12/2026 · Hanoi, Vietnam_
 
 - Audited 2D/3D LiDAR cuboid annotations on CVAT for autonomous driving and robotaxi perception across 11 defect codes, filtering automated QA false positives and logging 584+ defects.
