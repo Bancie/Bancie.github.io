@@ -25,7 +25,7 @@ logo: /assets/images/avatar.jpg
 ## Structure
 
 - `index.md` — About (intro, education, skills, research)
-- `experience.md` / `competitions.md` / `volunteers.md` / `references.md` — About section pages
+- `experience.md` / `competitions.md` / `volunteers.md` (open-source & datasets) / `references.md` — About section pages
 - `projects.md` — Projects
 - `cv.md` — CV download
 - `files/cv.pdf` — PDF resume

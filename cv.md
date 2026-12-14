@@ -7,8 +7,8 @@ permalink: /cv/
 
 ## Curriculum Vitae
 
-Download my CV as a PDF:
+Download my CV as a PDF (last update: December 2026):
 
 - [Download CV (PDF)](/files/cv.pdf)
 
-The CV includes education, projects, experience, skills, references, and research.
+The PDF includes experience, education, certifications, competitions, projects, open-source work, research, skills, and references.
