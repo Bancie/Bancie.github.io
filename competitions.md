@@ -13,13 +13,13 @@ permalink: /competitions/
 
 <img class="entry-media" src="{{ '/assets/images/mlinside.png' | relative_url }}" alt="MLinside" />
 
-*6/2026*
+*7/2026*
 
-Kaggle competition on bank customer churn prediction.
+Kaggle competition predicting bank customer churn (ROC-AUC).
 
-- Predicted the probability that a bank customer will close their account (binary classification; target: `Exited`).
-- Built an ML classification pipeline with customer-feature engineering and model evaluation using ROC-AUC.
-- Ranked **5th** on the public leaderboard (Score (ROC-AUC): 0.93028).
+- Built a `scikit-learn` pipeline with 8 interaction features (e.g., `Geography`×`Gender`, `Balance`×`NumOfProducts`), one-hot and surname frequency encoding, and standard/robust scaling.
+- Tuned SGD, logistic regression, decision trees, soft-voting, Random Forest, Extra-Trees, AdaBoost, and XGBoost via grid/randomized CV, running tree-ensemble searches on Modal (CPU and GPU).
+- Achieved ROC-AUC **0.93028** on the public leaderboard across 11 submissions after switching from class-label to probability predictions.
 - [Kaggle Competition](https://www.kaggle.com/competitions/bank-churn-competition-by-m-linside-ai-specialization)
 
 ### [Methods for Integer Linear Programming Problems](https://sgu.edu.vn)
