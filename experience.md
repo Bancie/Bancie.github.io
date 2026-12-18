@@ -9,23 +9,23 @@ permalink: /experience/
 
 ## Experience
 
-<h3>Data QA/QC Intern — VinFast (Dataloop – VinFast ADAS Project)</h3>
+<h3>Data QA/QC Engineer - VinFast (Dataloop - VinFast ADAS Project)</h3>
 
 <img class="entry-media" src="{{ '/assets/images/vinfast_logo.png' | relative_url }}" alt="VinFast" />
 
-_10/2026 – 12/2026 · Hanoi, Vietnam_
+_9/2026 - 12/2026 · Internship · Technopark Tower, Hanoi, Vietnam_
 
-- Audited 2D/3D LiDAR cuboid annotations on CVAT for autonomous driving and robotaxi perception across 11 defect codes, filtering automated QA false positives and logging 584+ defects.
+- Audited 2D/3D LiDAR cuboid annotations on CVAT for autonomous driving and robotaxi perception across 11 defect codes, filtering automated QA false positives and logging defects.
 - Proposed 3D coordinate pinning for missing-object (`M`) defects to surface unlabeled objects missed by ID-only error matrices.
-- Designed and piloted a Track ID–level rolling QC workflow, shifting from end-of-job checks to parallel multi-round review across 10 LiDAR jobs (1,117 Track IDs; 840 QC'd across 8 jobs).
+- Designed and piloted a Track ID-level rolling QC workflow, shifting from end-of-job checks to parallel multi-round review across LiDAR jobs.
 - Built a privacy-preserving Python, marimo, Polars, and scikit-learn pipeline via Google Sheets API for QC state normalization and stratified rework sampling (anonymized counts only).
-- Automated daily QC reporting with a Python (`openpyxl`) note-to-matrix parser and Google Apps Script auto-timing and deduplication triggers.
+- Automated daily QC reporting with a Python (`openpyxl`) note-to-matrix parser and automated timing and deduplication triggers.
 
-<h3>Data Science Intern — <a href="http://imacs.hcmut.edu.vn">IMACS</a>, HCMUT</h3>
+<h3>Data Scientist - <a href="http://imacs.hcmut.edu.vn">Institute of Mathematical and Computational Sciences (IMACS)</a></h3>
 
 <img class="entry-media" src="{{ '/assets/images/imacs_logo.png' | relative_url }}" alt="IMACS" />
 
-_12/2025 – 4/2026 · HCMUT, Vietnam_
+_12/2025 - 4/2026 · Internship · HCMUT, Ho Chi Minh, Vietnam_
 
 Retrained and evaluated the public DenseUAV cross-view geo-localization baseline (drone-to-satellite image retrieval) for GPS-denied UAV positioning.
 
