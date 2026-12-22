@@ -23,7 +23,8 @@
 \usepackage[backend=biber,style=numeric]{biblatex}
 \addbibresource{../public.bib}
 
-\textheight=700pt
+% v7: +6pt so the ILP entry can move intact to the top of page 2 and the CV stays on 2 pages.
+\textheight=706pt
 \footskip=24pt
 % Tighter than res.cls (\parskip=\baselineskip, \sectionskip=3.5ex) so the
 % fresher CV stays on two pages without dropping entries.
@@ -95,23 +96,25 @@
 
   \section{EXPERIENCE}
 
-  \employer{Data QA/QC Engineer}
+  \employer{AI Engineer}
   \location{Technopark Tower, Hanoi, Vietnam}
   \dates{9/2026 - 12/2026 $\cdot$ Internship}
-  \title{\textbf{VinFast (Dataloop - VinFast ADAS Project)}}
+  \title{\textbf{VinFast (Dataloop - VinFast ADAS)}}
   \begin{position}
     % Position body starts in vertical mode; cancel the blank paragraph before the list.
     \vspace{-0.55\baselineskip}
     \begin{itemize}
-      \item Audited 2D/3D LiDAR cuboid annotations on CVAT for autonomous driving and robotaxi perception across 11 defect codes, filtering automated QA false positives and logging defects.
-      \item Proposed 3D coordinate pinning for missing-object (\texttt{M}) defects to surface unlabeled objects missed by ID-only error matrices.
-      \item Designed and piloted a Track ID-level rolling QC workflow, shifting from end-of-job checks to parallel multi-round review across LiDAR jobs.
-      \item Built a privacy-preserving Python, marimo, Polars, and scikit-learn pipeline via Google Sheets API for QC state normalization and stratified rework sampling (anonymized counts only).
+      % GDP tool development (condensed in v9 to balance length with IMACS).
+      \item Led the team building \textbf{GDP}, a guideline-grounded prompt-optimization and evaluation harness for SAM 3 segmentation pre-labeling on \texttt{nuImages}, owning the Prompt Engine and Orchestrator (guideline RAG via \texttt{doc-rag}/Qwen3-Embedding, Qwen2.5-7B on vLLM/Modal, Pydantic v2/CLIP guardrails, deterministic \texttt{-{}-offline} loop).
+      \item Built leakage-safe log-grouped \texttt{opt/val/test} splits with \texttt{pycocotools} binary IoU evaluation; deployed SAM 3 inference and a FastAPI/Modal + \mbox{React/TypeScript} demo with rate limiting and daily GPU cost caps.
+      % VinFast perception data quality and QC work (condensed to 3 tight bullets).
+      \item Audited perception data quality on CVAT for autonomous driving and robotaxi across 11 defect codes, proposed coordinate pinning for missing-object (\texttt{M}) defects, and piloted a Track ID-level parallel rolling QC workflow.
+      \item Built a privacy-preserving Python, marimo, Polars, and scikit-learn pipeline for QC state normalization and stratified rework sampling (anonymized counts only).
       \item Automated daily QC reporting with a Python (\texttt{openpyxl}) note-to-matrix parser and automated timing and deduplication triggers.
     \end{itemize}
   \end{position}
 
-  \employer{Data Scientist}
+  \employer{AI Researcher}
   \location{HCMUT, Ho Chi Minh, Vietnam}
   \dates{12/2025 - 4/2026 $\cdot$ Internship}
   \title{\href{http://imacs.hcmut.edu.vn}{\textbf{Institute of Mathematical and Computational Sciences (IMACS)}}}
@@ -146,27 +149,32 @@
 \end{itemize}
 
 \par
+% v7: keep the ILP entry together so its title is not left alone at the bottom of page 1.
+\begin{samepage}
 \href{https://sgu.edu.vn}{\textbf{Methods for Integer Linear Programming Problems}} (5/2024): University-level scientific research project at Saigon University, Vietnam.
 \begin{itemize}
   \item Applied machine learning to process experimental data for evaluating Branch and Bound and Gomory methods for integer linear programming.
   \item Grade: Excellent.
   \item Supervisor: Assoc. Prof. Dr. Tạ Quang Sơn
 \end{itemize}
+\end{samepage}
 
+  \newpage
   \section{PROJECTS}
 
-  \par
-  \textbf{Team Lead - VinUniversity AI20K Build Phase} (09/2026 - 11/2026): Vingroup 20,000 Applied AI Talent Program (Cohort 4A).
-  \begin{itemize}
-    \item Led the team building \textbf{GDP}, a guideline-grounded prompt-optimization and evaluation harness for SAM 3 segmentation pre-labeling on \texttt{nuImages}.
-    \item Owned the Prompt Engine and Orchestrator: guideline RAG (\texttt{doc-rag}, Qwen3-Embedding), Qwen2.5-7B on vLLM/Modal, Pydantic v2/JSON Schema guardrails (CLIP token-budget checks), and a deterministic \texttt{-{}-offline} test loop.
-    \item Built leakage-safe log-grouped \texttt{opt/val/test} splits with \texttt{pycocotools} binary IoU evaluation; deployed SAM 3 inference and a FastAPI/Modal + \mbox{React/TypeScript} demo with rate limiting and daily GPU cost caps.
-  \end{itemize}
+% Hidden in v7: GDP Team Lead block moved into the VinFast AI Engineer experience entry.
+%  \par
+%  \textbf{Team Lead - VinUniversity AI20K Build Phase} (09/2026 - 11/2026): Vingroup 20,000 Applied AI Talent Program (Cohort 4A).
+%  \begin{itemize}
+%    \item Led the team building \textbf{GDP}, a guideline-grounded prompt-optimization and evaluation harness for SAM 3 segmentation pre-labeling on \texttt{nuImages}.
+%    \item Owned the Prompt Engine and Orchestrator: guideline RAG (\texttt{doc-rag}, Qwen3-Embedding), Qwen2.5-7B on vLLM/Modal, Pydantic v2/JSON Schema guardrails (CLIP token-budget checks), and a deterministic \texttt{-{}-offline} test loop.
+%    \item Built leakage-safe log-grouped \texttt{opt/val/test} splits with \texttt{pycocotools} binary IoU evaluation; deployed SAM 3 inference and a FastAPI/Modal + \mbox{React/TypeScript} demo with rate limiting and daily GPU cost caps.
+%  \end{itemize}
 
   \par
-  \href{https://github.com/Bancie/grok-bot-doc-rag}{\textbf{doc-rag}} (10/2026, \href{https://github.com/Bancie/grok-bot-doc-rag}{GitHub}): CPU-only command-line retrieval tool for AI agents, returning PDF passages with page and section citations.
+  \href{https://github.com/Bancie/grok-bot-doc-rag}{\textbf{doc-rag}} (10/2026, \href{https://github.com/Bancie/grok-bot-doc-rag}{GitHub}): Command-line retrieval tool for AI agents, returning PDF passages with page and section citations.
   \begin{itemize}
-    \item Split each table-of-contents section into overlapping, page-tagged chunks with PyMuPDF, embedded them with Qwen3-Embedding-0.6B on CPU, and stored them in Chroma.
+    \item Split each table-of-contents section into overlapping, page-tagged chunks with PyMuPDF, embedded them with Qwen3-Embedding-0.6B, and stored them in Chroma.
     \item Fused dense cosine and BM25 keyword rankings with reciprocal rank fusion, with a section filter and JSON output for citing agents; added hit@k and MRR evaluation and pytest tests.
   \end{itemize}
 
@@ -215,7 +223,7 @@
 \printbibliography[heading=none]
 
   \section{SKILLS}
-  \textbf{Data-centric AI \& QA/QC}: 2D/3D LiDAR Data QA/QC, CVAT, SAM 3, Prompt \& Evaluation Harnesses, Stratified Sampling.
+  \textbf{Data-centric AI \& QA/QC}: Data QA/QC, CVAT, SAM 3, Prompt \& Evaluation Harnesses, Stratified Sampling.
   \\
   \textbf{AI/ML}: Machine Learning, Deep Learning, Computer Vision (Detection, Segmentation, Classification, Image Retrieval), RAG.
   \\
