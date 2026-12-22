@@ -21,7 +21,7 @@ Grade: Good
 
 ## Skills
 
-**Data-centric AI & QA/QC:** 2D/3D LiDAR Data QA/QC, CVAT, SAM 3, Prompt & Evaluation Harnesses, Stratified Sampling.
+**Data-centric AI & QA/QC:** Data QA/QC, CVAT, SAM 3, Prompt & Evaluation Harnesses, Stratified Sampling.
 
 **AI/ML:** Machine Learning, Deep Learning, Computer Vision (Detection, Segmentation, Classification, Image Retrieval), RAG.
 

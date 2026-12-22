@@ -9,19 +9,19 @@ permalink: /experience/
 
 ## Experience
 
-<h3>Data QA/QC Engineer - VinFast (Dataloop - VinFast ADAS Project)</h3>
+<h3>AI Engineer - VinFast (Dataloop - VinFast ADAS)</h3>
 
 <img class="entry-media" src="{{ '/assets/images/vinfast_logo.png' | relative_url }}" alt="VinFast" />
 
 _9/2026 - 12/2026 · Internship · Technopark Tower, Hanoi, Vietnam_
 
-- Audited 2D/3D LiDAR cuboid annotations on CVAT for autonomous driving and robotaxi perception across 11 defect codes, filtering automated QA false positives and logging defects.
-- Proposed 3D coordinate pinning for missing-object (`M`) defects to surface unlabeled objects missed by ID-only error matrices.
-- Designed and piloted a Track ID-level rolling QC workflow, shifting from end-of-job checks to parallel multi-round review across LiDAR jobs.
-- Built a privacy-preserving Python, marimo, Polars, and scikit-learn pipeline via Google Sheets API for QC state normalization and stratified rework sampling (anonymized counts only).
+- Led the team building **GDP**, a guideline-grounded prompt-optimization and evaluation harness for SAM 3 segmentation pre-labeling on `nuImages`, owning the Prompt Engine and Orchestrator (guideline RAG via `doc-rag`/Qwen3-Embedding, Qwen2.5-7B on vLLM/Modal, Pydantic v2/CLIP guardrails, deterministic `--offline` loop).
+- Built leakage-safe log-grouped `opt/val/test` splits with `pycocotools` binary IoU evaluation; deployed SAM 3 inference and a FastAPI/Modal + React/TypeScript demo with rate limiting and daily GPU cost caps.
+- Audited perception data quality on CVAT for autonomous driving and robotaxi across 11 defect codes, proposed coordinate pinning for missing-object (`M`) defects, and piloted a Track ID-level parallel rolling QC workflow.
+- Built a privacy-preserving Python, marimo, Polars, and scikit-learn pipeline for QC state normalization and stratified rework sampling (anonymized counts only).
 - Automated daily QC reporting with a Python (`openpyxl`) note-to-matrix parser and automated timing and deduplication triggers.
 
-<h3>Data Scientist - <a href="http://imacs.hcmut.edu.vn">Institute of Mathematical and Computational Sciences (IMACS)</a></h3>
+<h3>AI Researcher - <a href="http://imacs.hcmut.edu.vn">Institute of Mathematical and Computational Sciences (IMACS)</a></h3>
 
 <img class="entry-media" src="{{ '/assets/images/imacs_logo.png' | relative_url }}" alt="IMACS" />
 
