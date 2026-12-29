@@ -9,7 +9,7 @@ permalink: /experience/
 
 ## Experience
 
-<h3>Data Engineer - VinFast (Dataloop - VinFast ADAS)</h3>
+<h3>AI Engineer - VinFast (Dataloop - VinFast ADAS)</h3>
 
 <img class="entry-media" src="{{ '/assets/images/vinfast_logo.png' | relative_url }}" alt="VinFast" />
 
